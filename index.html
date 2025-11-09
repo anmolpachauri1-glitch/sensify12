@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sensify - Your Digital Experience Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="logo-container">
+                    <div class="brain-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h1>Sensify</h1>
+                </div>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">Welcome to <span class="gradient-text">Sensify</span></h1>
+                <p class="hero-subtitle">Your digital experience platform that connects, inspires, and transforms</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="showLoginModal()">Get Started</button>
+                    <button class="btn btn-secondary" onclick="scrollToFeatures()">Learn More</button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-elements">
+                    <!-- Floating geometric shapes -->
+                    <div class="floating-shape shape-1"></div>
+                    <div class="floating-shape shape-2"></div>
+                    <div class="floating-shape shape-3"></div>
+                    <div class="floating-shape shape-4"></div>
+                    
+                    <!-- Central illustration -->
+                    <div class="central-illustration">
+                        <div class="data-flow">
+                            <div class="data-node node-1"></div>
+                            <div class="data-node node-2"></div>
+                            <div class="data-node node-3"></div>
+                            <div class="data-node node-4"></div>
+                            <div class="data-node node-5"></div>
+                            <div class="data-node node-6"></div>
+                        </div>
+                        <div class="connection-lines">
+                            <div class="line line-1"></div>
+                            <div class="line line-2"></div>
+                            <div class="line line-3"></div>
+                            <div class="line line-4"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Professional Quote -->
+                    <div class="quote-container">
+                        <div class="quote-text">
+                            <span class="quote-mark">"</span>
+                            <span class="quote-content">Empowering Intelligence Through Innovation</span>
+                            <span class="quote-mark">"</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Welcome to Sensify</h2>
+                <span class="close" onclick="closeLoginModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="login-options">
+                    <div class="option-card" onclick="showUserLogin()">
+                        <div class="option-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3>Sign In as a User</h3>
+                        <p>Access your personal dashboard and features</p>
+                        <button class="btn btn-option">User Login</button>
+                    </div>
+                    <div class="option-card" onclick="showAdminLogin()">
+                        <div class="option-icon">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <h3>Sign In as an Admin</h3>
+                        <p>Manage your organization and settings</p>
+                        <button class="btn btn-option">Admin Login</button>
+                    </div>
+                </div>
+                
+                <!-- User Login Form -->
+                <div id="userLoginForm" class="login-form hidden">
+                    <h3>User Login</h3>
+                    <form id="userForm">
+                        <div class="form-group">
+                            <label for="userEmail">Email Address</label>
+                            <input type="email" id="userEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="userPassword">Password</label>
+                            <input type="password" id="userPassword" required>
+                        </div>
+                        <div class="form-options">
+                            <label class="checkbox">
+                                <input type="checkbox">
+                                <span>Remember me</span>
+                            </label>
+                            <a href="#" class="forgot-link">Forgot password?</a>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+                        <div class="form-footer">
+                            <p>Don't have an account? <a href="#" onclick="showRegistration()">Sign up here</a></p>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Admin Login Form -->
+                <div id="adminLoginForm" class="login-form hidden">
+                    <h3>Admin Login</h3>
+                    <form id="adminForm">
+                        <div class="form-group">
+                            <label for="adminEmail">Admin Email</label>
+                            <input type="email" id="adminEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="adminPassword">Password</label>
+                            <input type="password" id="adminPassword" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="adminCode">Admin Code</label>
+                            <input type="text" id="adminCode" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Sign In as Admin</button>
+                    </form>
+                </div>
+
+                <!-- Registration Form -->
+                <div id="registrationForm" class="login-form hidden">
+                    <h3>Create Account</h3>
+                    <form id="registerForm">
+                        <div class="form-group">
+                            <label for="regName">Full Name</label>
+                            <input type="text" id="regName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="regEmail">Email Address</label>
+                            <input type="email" id="regEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="regPassword">Password</label>
+                            <input type="password" id="regPassword" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="regConfirmPassword">Confirm Password</label>
+                            <input type="password" id="regConfirmPassword" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox">
+                                <input type="checkbox" required>
+                                <span>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></span>
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+                        <div class="form-footer">
+                            <p>Already have an account? <a href="#" onclick="showUserLogin()">Sign in here</a></p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose Sensify?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-cog"></i>
+                    </div>
+                    <h3>Smart Automation</h3>
+                    <p>Intelligent automation that adapts to your needs and streamlines your workflow</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Analytics Dashboard</h3>
+                    <p>Comprehensive insights and analytics to help you make informed decisions</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Team Collaboration</h3>
+                    <p>Seamless collaboration tools that bring your team together</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Mobile Ready</h3>
+                    <p>Access your data and tools from anywhere with our mobile-optimized interface</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About Sensify</h2>
+                    <p>Sensify is a cutting-edge digital platform that revolutionizes how you manage your energy consumption and smart home automation. Our advanced AI-powered system provides real-time monitoring, predictive analytics, and intelligent automation to help you optimize energy usage while maintaining comfort and convenience.</p>
+                    <div class="stats">
+                        <div class="stat">
+                            <h3>10,000+</h3>
+                            <p>Active Users</p>
+                        </div>
+                        <div class="stat">
+                            <h3>50M+</h3>
+                            <p>kWh Saved</p>
+                        </div>
+                        <div class="stat">
+                            <h3>99.9%</h3>
+                            <p>Uptime</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-visual">
+                    <div class="floating-elements">
+                        <div class="floating-element element-1">
+                            <i class="fas fa-leaf"></i>
+                            <span>Eco-Friendly</span>
+                        </div>
+                        <div class="floating-element element-2">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Secure</span>
+                        </div>
+                        <div class="floating-element element-3">
+                            <i class="fas fa-bolt"></i>
+                            <span>Fast</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews">
+        <div class="container">
+            <h2 class="section-title">What Our Users Say</h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <div class="reviewer-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="reviewer-details">
+                                <h4>Sarah Johnson</h4>
+                                <p>Homeowner</p>
+                            </div>
+                        </div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="review-text">"Sensify has completely transformed how I manage my home energy consumption. The dashboard is intuitive and the savings are incredible!"</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <div class="reviewer-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="reviewer-details">
+                                <h4>Michael Chen</h4>
+                                <p>Tech Professional</p>
+                            </div>
+                        </div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="review-text">"The smart automation features are outstanding. My home now runs more efficiently than ever before."</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <div class="reviewer-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="reviewer-details">
+                                <h4>Emily Rodriguez</h4>
+                                <p>Environmental Activist</p>
+                            </div>
+                        </div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="review-text">"Finally, a platform that makes sustainable living accessible and enjoyable. The environmental impact tracking is fantastic!"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Office Address</h4>
+                            <p>123 Innovation Drive<br>Tech Valley, CA 94043<br>United States</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Phone Numbers</h4>
+                            <p>+1 (555) 123-4567<br>+1 (555) 987-6543</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Email Addresses</h4>
+                            <p>info@sensify.com<br>support@sensify.com<br>sales@sensify.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Business Hours</h4>
+                            <p>Monday - Friday: 9:00 AM - 6:00 PM<br>Saturday: 10:00 AM - 4:00 PM<br>Sunday: Closed</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name</label>
+                                <input type="text" id="firstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name</label>
+                                <input type="text" id="lastName" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section (Hidden by default) -->
+    <div id="dashboard" class="dashboard-container" style="display: none;">
+        <!-- Dashboard Header -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <div class="dashboard-logo-container">
+                    <div class="dashboard-brain-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h1 class="dashboard-logo">Sensify Dashboard</h1>
+                </div>
+                <p class="welcome-text">Welcome back, <span id="userName">Krishna Rawani</span> <span id="userRole">(admin)</span></p>
+            </div>
+            <div class="header-right">
+                <button class="back-to-home-btn" onclick="showHomePage()">
+                    <i class="fas fa-home"></i>
+                    Back to Home
+                </button>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Content -->
+        <main class="dashboard-main">
+            <!-- Electricity Consumption Section -->
+            <section class="dashboard-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-chart-bar"></i> Electricity Consumption</h2>
+                </div>
+                <div class="section-content">
+                    <div class="chart-container">
+                        <canvas id="consumptionChart"></canvas>
+                    </div>
+                    <div class="metrics-grid">
+                        <div class="metric-card power-used">
+                            <h3>Power Used Today</h3>
+                            <div class="metric-value">124 kWh</div>
+                        </div>
+                        <div class="metric-card power-conserved">
+                            <h3>Power Conserved</h3>
+                            <div class="metric-value">18 kWh</div>
+                        </div>
+                        <div class="metric-card hours-on">
+                            <h3>Hours ON</h3>
+                            <div class="metric-value">16.5 hrs</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analysis & Prediction Section -->
+            <section class="dashboard-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-chart-line"></i> Analysis & Prediction</h2>
+                </div>
+                <div class="section-content">
+                    <div class="chart-container">
+                        <canvas id="predictionChart"></canvas>
+                    </div>
+                    <div class="insight-box">
+                        <div class="insight-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="insight-content">
+                            <h4>Insight</h4>
+                            <p>Predicted 10% higher consumption next week. Consider optimizing usage during peak hours.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Smart Automation Section -->
+            <section class="dashboard-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-lightbulb"></i> Smart Automation</h2>
+                </div>
+                <div class="section-content">
+                    <div class="rooms-grid">
+                        <div class="room-card">
+                            <h3>Room A</h3>
+                            <div class="devices">
+                                <div class="device">
+                                    <div class="device-info">
+                                        <i class="fas fa-lightbulb"></i>
+                                        <span>Light</span>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="roomA-light">
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                <div class="device">
+                                    <div class="device-info">
+                                        <i class="fas fa-fan"></i>
+                                        <span>Fan</span>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="roomA-fan">
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="room-card">
+                            <h3>Room B</h3>
+                            <div class="devices">
+                                <div class="device">
+                                    <div class="device-info">
+                                        <i class="fas fa-lightbulb"></i>
+                                        <span>Light</span>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="roomB-light" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                <div class="device">
+                                    <div class="device-info">
+                                        <i class="fas fa-fan"></i>
+                                        <span>Fan</span>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="roomB-fan">
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Hardware Calibration Section -->
+            <section class="dashboard-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-cog"></i> Hardware Calibration</h2>
+                    <button class="refresh-btn" onclick="refreshStatus()">
+                        <i class="fas fa-sync-alt"></i>
+                        Refresh Status
+                    </button>
+                </div>
+                <div class="section-content">
+                    <div class="iot-kits">
+                        <div class="kit-card working">
+                            <div class="kit-status">
+                                <div class="status-indicator">
+                                    <i class="fas fa-check-circle"></i>
+                                    <div class="status-dot working"></div>
+                                </div>
+                                <div class="kit-info">
+                                    <h4>IoT Kit 1</h4>
+                                    <p>Working Properly</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="kit-card offline">
+                            <div class="kit-status">
+                                <div class="status-indicator">
+                                    <i class="fas fa-times-circle"></i>
+                                    <div class="status-dot offline"></div>
+                                </div>
+                                <div class="kit-info">
+                                    <h4>IoT Kit 2</h4>
+                                    <p>Offline</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="kit-card fault">
+                            <div class="kit-status">
+                                <div class="status-indicator">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    <div class="status-dot fault"></div>
+                                </div>
+                                <div class="kit-info">
+                                    <h4>IoT Kit 3</h4>
+                                    <p>Fault Detected</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
